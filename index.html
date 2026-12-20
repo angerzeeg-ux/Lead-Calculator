@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeadPredictor</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="brand">
+        <svg class="brand__icon" viewBox="0 0 20 20" aria-hidden="true">
+          <rect x="1" y="1" width="18" height="18" rx="5"></rect>
+          <path d="M6 10.5h2.1V14H6zm4-4h2.1V14H10zm4 2h2.1V14H14z"></path>
+        </svg>
+        <h1>LeadPredictor</h1>
+      </header>
+
+      <section class="dashboard" aria-label="Lead prediction calculator">
+        <form class="controls" id="calculator-form">
+          <label class="field">
+            <span>Language</span>
+            <select id="language">
+              <option value="en-US">🇺🇸 English</option>
+              <option value="bg-BG">🇧🇬 Български</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Currency</span>
+            <select id="currency">
+              <option value="USD">$ US Dollar</option>
+              <option value="EUR">€ Euro</option>
+              <option value="GBP">£ British Pound</option>
+              <option value="BGN">лв Bulgarian Lev</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Campaign Start</span>
+            <input id="campaign-start" type="date" value="2026-03-06">
+          </label>
+
+          <label class="field">
+            <span>Total Revenue</span>
+            <div class="money-input">
+              <span class="currency-symbol">$</span>
+              <input id="revenue" type="number" min="0" step="100" value="10000">
+            </div>
+          </label>
+
+          <label class="field">
+            <span>Avg. Order Value</span>
+            <div class="money-input">
+              <span class="currency-symbol">$</span>
+              <input id="order-value" type="number" min="1" step="10" value="1000">
+            </div>
+          </label>
+
+          <label class="field">
+            <span>Campaign Duration</span>
+            <select id="duration">
+              <option value="3">3 Months</option>
+              <option value="6">6 Months</option>
+              <option value="9" selected>9 Months</option>
+              <option value="12">12 Months</option>
+            </select>
+          </label>
+        </form>
+
+        <section class="visualization" aria-label="Predicted funnel results">
+          <div class="chart-panel">
+            <div class="chart-heading">
+              <span>Required funnel</span>
+              <span id="period-label">9 month forecast</span>
+            </div>
+            <div class="chart" id="chart">
+              <div class="grid-lines" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Prospects</span>
+                <div class="bar bar--prospects" id="prospects-bar"></div>
+                <output class="bar-value" id="prospects-chart-value">125</output>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Leads</span>
+                <div class="bar bar--leads" id="leads-bar"></div>
+                <output class="bar-value" id="leads-chart-value">25</output>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">Customers</span>
+                <div class="bar bar--customers" id="customers-bar"></div>
+                <output class="bar-value" id="customers-chart-value">10</output>
+              </div>
+            </div>
+            <div class="axis" id="chart-axis">
+              <span>0</span><span>25</span><span>50</span><span>75</span><span>100</span><span>125</span>
+            </div>
+          </div>
+
+          <aside class="metric-cards" aria-live="polite">
+            <article class="metric-card">
+              <div class="metric-title">
+                <span class="metric-icon">▣</span>
+                <span>Prospects</span>
+                <strong>100%</strong>
+              </div>
+              <output class="metric-number" id="prospects-value">125</output>
+              <div class="progress"><span id="prospects-progress"></span></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-title">
+                <span class="metric-icon">▣</span>
+                <span>Leads</span>
+                <strong id="leads-percent">20%</strong>
+              </div>
+              <output class="metric-number" id="leads-value">25</output>
+              <div class="progress"><span id="leads-progress"></span></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-title">
+                <span class="metric-icon">▣</span>
+                <span>Customers</span>
+                <strong id="customers-percent">40%</strong>
+              </div>
+              <output class="metric-number" id="customers-value">10</output>
+              <div class="progress"><span id="customers-progress"></span></div>
+            </article>
+          </aside>
+        </section>
+
+        <section class="sliders" aria-label="Conversion rates">
+          <div class="slider-group">
+            <div class="slider-heading">
+              <label for="lead-rate">Lead Response Rate</label>
+              <output id="lead-rate-value">40.00%</output>
+            </div>
+            <input id="lead-rate" type="range" min="1" max="100" step="1" value="40">
+            <span class="slider-hint">Potential clients (leads)</span>
+          </div>
+          <div class="slider-group">
+            <div class="slider-heading">
+              <label for="prospect-rate">Prospect Response Rate</label>
+              <output id="prospect-rate-value">20.00%</output>
+            </div>
+            <input id="prospect-rate" type="range" min="1" max="100" step="1" value="20">
+            <span class="slider-hint">Prospects / contacts</span>
+          </div>
+        </section>
+      </section>
+
+      <section class="formula-note">
+        <h2>Forecast formulas</h2>
+        <div>
+          <p><strong>Customers</strong> = Total revenue ÷ Average order value</p>
+          <p><strong>Leads</strong> = Customers × 100 ÷ Lead response rate</p>
+          <p><strong>Prospects</strong> = Leads × 100 ÷ Prospect response rate</p>
+        </div>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
